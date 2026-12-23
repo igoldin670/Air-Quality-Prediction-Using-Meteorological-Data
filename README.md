@@ -2,6 +2,21 @@
 
 Daily PM2.5/AQI from EPA AQS for Middlesex County, NJ, paired with daily weather from Open-Meteo. The notebook pulls data, cleans/merges on `date_local`, explores patterns, and fits baseline linear checks plus tree-based regressors (RandomForest, Gradient Boosting, Extra Trees), including an out-of-time test on 2021.
 
+## Results
+
+Weather alone explained only part of the change in daily PM2.5, and the model did worse on a new year.
+
+| Model | Tested on | R² | MSE |
+| --- | --- | ---: | ---: |
+| Extra trees | Held-out 20% of 2020 | **0.326** | 16.92 |
+| Random forest | Held-out 20% of 2020 | 0.317 | 17.15 |
+| Gradient boosting | Held-out 20% of 2020 | 0.251 | 18.79 |
+| Random forest trained on all of 2020 | 2021 | 0.151 | 21.28 |
+
+A linear model with the same six weather features reached an R² of 0.113 on the data it was fitted to.
+
+These figures come from a re-run on the included JSON files. The extra trees output saved in the notebook shows 0.306 and 18.92, which did not reproduce. The other models matched.
+
 ## Data
 - `pm25_middlesex_2020_daily.json`: EPA AQS daily PM2.5/AQI for 2020 (Middlesex County).
 - `pm25_middlesex_2021_daily.json`: EPA AQS daily PM2.5/AQI for 2021.
