@@ -17,6 +17,8 @@ A linear model with the same six weather features reached an R² of 0.113 on the
 
 These figures come from a re-run on the included JSON files. The extra trees output saved in the notebook shows 0.306 and 18.92, which did not reproduce. The other models matched.
 
+Most days have more than one PM2.5 reading. In 2020, 350 of 366 days have readings that differ, and the notebook keeps one per date. It sorts by date only, so which reading it keeps is arbitrary. The scores describe those single readings, not a county average.
+
 ## Data
 - `pm25_middlesex_2020_daily.json`: EPA AQS daily PM2.5/AQI for 2020 (Middlesex County).
 - `pm25_middlesex_2021_daily.json`: EPA AQS daily PM2.5/AQI for 2021.
@@ -25,7 +27,7 @@ These figures come from a re-run on the included JSON files. The extra trees out
 
 ## Notebook workflow (main.ipynb)
 1. Fetch PM2.5/AQI (EPA AQS) and weather (Open-Meteo) for Middlesex County.
-2. Merge on `date_local`; clean: dedupe by date, coerce numerics, drop negatives, drop rows with missing modeling fields.
+2. Merge on `date_local`; clean: keep one record per date, coerce numerics, drop negatives, drop rows with missing modeling fields.
 3. EDA: correlation heatmaps, PM2.5 vs temp/humidity plots, residuals, feature importances.
 4. Models:
    - Linear fits on single features.
@@ -43,7 +45,8 @@ These figures come from a re-run on the included JSON files. The extra trees out
 
 ## Running
 - Open `main.ipynb` in Jupyter/VS Code.
-- Run cells in order; network access is needed for the API fetch steps, or use the provided JSON files to skip fetching.
+- To use the provided JSON files, run `import json` first, then run the cells in order and skip the four that start with `# Pull`.
+- To download the data again, put your own EPA AQS email and key in the first `# Pull` cell and run every cell in order.
 
 ## Video
 https://drive.google.com/file/d/1wiPq_1ecoi5814Xc-KCNbfhsvyVmm_IR/view?usp=sharing
