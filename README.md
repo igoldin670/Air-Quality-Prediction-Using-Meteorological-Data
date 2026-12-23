@@ -4,20 +4,20 @@ Daily PM2.5/AQI from EPA AQS for Middlesex County, NJ, paired with daily weather
 
 ## Results
 
-Weather alone explained only part of the change in daily PM2.5, and the model did worse on a new year.
+Weather alone explained about 16% of the variation in daily PM2.5 at best, on held-out 2020 days and on 2021.
 
 | Model | Tested on | R² | MSE |
 | --- | --- | ---: | ---: |
-| Extra trees | Held-out 20% of 2020 | **0.326** | 16.92 |
-| Random forest | Held-out 20% of 2020 | 0.317 | 17.15 |
-| Gradient boosting | Held-out 20% of 2020 | 0.251 | 18.79 |
-| Random forest trained on all of 2020 | 2021 | 0.151 | 21.28 |
+| Random forest | Held-out 20% of 2020 | **0.164** | 13.31 |
+| Extra trees | Held-out 20% of 2020 | 0.127 | 13.90 |
+| Gradient boosting | Held-out 20% of 2020 | 0.052 | 15.08 |
+| Random forest trained on all of 2020 | 2021 | 0.162 | 18.72 |
 
-A linear model with the same six weather features reached an R² of 0.113 on the data it was fitted to.
+A linear model with the same six weather features reached an R² of 0.122 on the data it was fitted to.
 
-These figures come from a re-run on the included JSON files. The extra trees output saved in the notebook shows 0.306 and 18.92, which did not reproduce. The other models matched.
+The held-out set is one random split of 73 days, so small gaps between models may not mean much.
 
-Most days have more than one PM2.5 reading. In 2020, 350 of 366 days have readings that differ, and the notebook keeps one per date. It sorts by date only, so which reading it keeps is arbitrary. The scores describe those single readings, not a county average.
+The PM2.5 data comes from one monitoring site with two instruments. On days when both ran (83 in 2020 and 113 in 2021), the notebook averages them. An earlier version kept one arbitrary record per date and lost 69 days of 2020 because that record had no AQI. It scored up to 0.326 on a smaller test set, so the two sets of scores aren't directly comparable.
 
 ## Data
 - `pm25_middlesex_2020_daily.json`: EPA AQS daily PM2.5/AQI for 2020 (Middlesex County).
@@ -27,7 +27,7 @@ Most days have more than one PM2.5 reading. In 2020, 350 of 366 days have readin
 
 ## Notebook workflow (main.ipynb)
 1. Fetch PM2.5/AQI (EPA AQS) and weather (Open-Meteo) for Middlesex County.
-2. Merge on `date_local`; clean: keep one record per date, coerce numerics, drop negatives, drop rows with missing modeling fields.
+2. Average the two instruments into one PM2.5 and AQI value per date, merge on `date_local`; clean: coerce numerics, drop negatives, drop rows with missing modeling fields.
 3. EDA: correlation heatmaps, PM2.5 vs temp/humidity plots, residuals, feature importances.
 4. Models:
    - Linear fits on single features.
